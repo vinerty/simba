@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профиль — ТурРегион</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/profile.css">
+      
+</head>
+<body>
+    <svg class="bg-topography" viewBox="0 0 1000 1000" fill="none" xmlns="http://www.w3.org/2000/svg" id="topo-bg">
+        <path d="M-100 200 C 100 100, 300 300, 500 200 C 700 100, 900 300, 1100 200" stroke="#e5e5e5" stroke-width="2"/>
+        <path d="M-100 400 C 100 300, 300 500, 500 400 C 700 300, 900 500, 1100 400" stroke="#e5e5e5" stroke-width="2"/>
+        <path d="M-100 500 C 100 400, 300 600, 500 500 C 700 400, 900 600, 1100 500" stroke="#2b4cff" stroke-width="2" stroke-opacity="0.1"/>
+    </svg>
+
+    <header class="site-header">
+        <a href="index.html" class="logo">ТурРегион.</a>
+        <nav class="main-nav">
+            <a href="index.html">Главная</a>
+            <a href="attraction.html">Места</a>
+            <a href="planner.html">Маршруты</a>
+            <a href="contacts.html">Контакты</a>
+            <a href="profile.html" class="active">Профиль</a>
+            <button class="btn-logout" onclick="logout()">Выйти</button>
+        </nav>
+    </header>
+
+    <main class="profile-main">
+        <div class="profile-grid">
+            <div class="avatar-col">
+                <div class="avatar-frame">
+                    <img src="https://i.pinimg.com/736x/27/b7/c0/27b7c00ce90e6901f799f447a4cd04ca.jpg" alt="Аватар">
+                </div>
+                <div class="avatar-name" id="user-name-block">Гость</div>
+                <div class="avatar-role">Участник клуба · Исследователь Севера</div>
+                <div class="avatar-caption">
+                    <span>Байкал · Ольхон</span>
+                    <span>53.5° N / 108.1° E</span>
+                </div>
+            </div>
+
+            <div class="content-col">
+                <p class="manifesto" id="user-manifesto">
+                    Путешественник, исследующий Север России.
+                </p>
+
+                <div class="facts">
+                    <div class="fact">
+                        <span class="num" id="stat-routes">0</span>
+                        <span class="cap">Маршрута</span>
+                    </div>
+                    <div class="fact">
+                        <span class="num" id="stat-places">0</span>
+                        <span class="cap">Мест</span>
+                    </div>
+                    <div class="fact">
+                        <span class="num" id="stat-rating">—</span>
+                        <span class="cap">Рейтинг</span>
+                    </div>
+                </div>
+
+                <div class="divider"></div>
+
+                <div>
+                    <div class="routes-head">
+                        <span class="section-label">Мои маршруты</span>
+                        <a href="planner.html" class="btn-add">+ Оформить маршрут</a>
+                    </div>
+                    
+                    <div class="routes-grid" id="routes-list"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <div class="modal-overlay" id="pay-modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closePayModal()">×</button>
+            <h2 class="modal-title">Оплата <span>маршрута</span></h2>
+            <p class="modal-sub">Выберите удобную дату и время поездки.</p>
+
+            <div class="time-slots-grid" id="time-slots-container"></div>
+
+            <div class="payment-fields" id="payment-fields">
+                <div class="pay-summary">
+                    <span class="lbl">Итого</span>
+                    <span class="sum" id="pay-amount">0 ₽</span>
+                </div>
+
+                <form onsubmit="submitPayment(event)" id="pay-form">
+                    <div class="field">
+                        <input type="text" placeholder=" " required id="card-number" maxlength="19" inputmode="numeric" oninput="formatCard(this)">
+                        <label for="card-number">Номер карты</label>
+                    </div>
+                    <div class="field-row">
+                        <div class="field">
+                            <input type="text" placeholder=" " required id="card-expiry" maxlength="5" inputmode="numeric" oninput="formatExpiry(this)">
+                            <label for="card-expiry">ММ/ГГ</label>
+                        </div>
+                        <div class="field">
+                            <input type="password" placeholder=" " required id="card-cvv" maxlength="3" inputmode="numeric">
+                            <label for="card-cvv">CVV</label>
+                        </div>
+                    </div>
+                    <div class="error-text" id="pay-error">Ошибка</div>
+                    <button type="submit" class="btn-submit">Оплатить</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="modal-overlay" id="success-modal">
+        <div class="modal-content">
+            <div class="success-icon">✓</div>
+            <h2 class="modal-title">Успешная <span>оплата!</span></h2>
+            <p class="modal-sub">Ждем вас на маршруте!</p>
+            
+            <div class="success-details">
+                <span class="success-label">Детали бронирования:</span>
+                <span class="success-route-name" id="success-route-name">Название маршрута</span>
+                <div class="success-info-row">Дата и время: <strong id="success-date-time">...</strong></div>
+                <div class="success-info-row">Место встречи: <strong>Пл. Ленина, 2</strong></div>
+            </div>
+
+            <button class="btn-submit" onclick="closeSuccessModal()">Отлично</button>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+       <script src="js/profile.js"></script>
+</body>
+</html>

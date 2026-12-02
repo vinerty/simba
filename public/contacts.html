@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты — ТурРегион</title>
+    <meta http-equiv="Content-Security-Policy" content="default-src * 'unsafe-inline' 'unsafe-eval'; img-src * data:; script-src * 'unsafe-inline' 'unsafe-eval'; style-src * 'unsafe-inline';">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/contacts.css">
+   
+</head>
+<body>
+
+    <svg class="bg-topography" viewBox="0 0 1000 1000" fill="none" xmlns="http://www.w3.org/2000/svg" id="topo-bg">
+        <path d="M-100 200 C 100 100, 300 300, 500 200 C 700 100, 900 300, 1100 200" stroke="#e5e5e5" stroke-width="2"/>
+        <path d="M-100 300 C 100 200, 300 400, 500 300 C 700 200, 900 400, 1100 300" stroke="#e5e5e5" stroke-width="2"/>
+        <path d="M-100 400 C 100 300, 300 500, 500 400 C 700 300, 900 500, 1100 400" stroke="#e5e5e5" stroke-width="2"/>
+        <path d="M-100 500 C 100 400, 300 600, 500 500 C 700 400, 900 600, 1100 500" stroke="#2b4cff" stroke-width="2" stroke-opacity="0.1"/>
+    </svg>
+
+    <header class="site-header">
+        <a href="index.html" class="logo">ТурРегион.</a>
+        <nav class="main-nav">
+            <a href="index.html">Главная</a>
+            <a href="attraction.html">Места</a>
+            <a href="planner.html">Маршруты</a>
+            <a href="contacts.html" class="active">Контакты</a>
+            <a href="profile.html">Профиль</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <div class="hero-container">
+            <section class="hero-section">
+                <div class="hero-text">
+                    <h1>Свяжитесь<br>с <span>нами</span></h1>
+                    <p>Мы всегда на связи. Поможем с выбором маршрута, ответим на вопросы и решим любую задачу.</p>
+                </div>
+                <div class="hero-vertical">
+                    <span>Контакты</span>
+                </div>
+                <div class="hero-image"></div>
+            </section>
+        </div>
+
+     
+        <div class="main-container">
+      
+            <div class="contact-block">
+                <div class="contact-info">
+                    <h2>Контакты</h2>
+                    <div class="info-item">
+                        <span>Телефон</span>
+                        <a href="tel:+79991234567">+7 (999) 123-45-67</a>
+                    </div>
+                    <div class="info-item">
+                        <span>Email</span>
+                        <a href="mailto:hello@tourregion.ru">hello@tourregion.ru</a>
+                    </div>
+                    <div class="info-item">
+                        <span>Офис</span>
+                        <div>г. Сортавала,<br>ул. Ленина, 10</div>
+                    </div>
+                </div>
+
+                <div class="form-wrapper">
+                    <h3>Напишите нам</h3>
+                    <form id="contact-form" onsubmit="submitContactForm(event)">
+                        <div class="form-group">
+                            <input type="text" class="form-control" placeholder=" " required id="name" oninput="clearError(this)">
+                            <label for="name">Ваше имя</label>
+                            <div class="error-msg" id="name-error">Пожалуйста, введите имя</div>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" class="form-control" placeholder=" " required id="contact" oninput="clearError(this)">
+                            <label for="contact">Email или телефон</label>
+                            <div class="error-msg" id="contact-error">Введите корректный email или телефон</div>
+                        </div>
+                        <div class="form-group">
+                            <textarea class="form-control" rows="3" placeholder=" " required id="msg" oninput="clearError(this)"></textarea>
+                            <label for="msg">Сообщение</label>
+                            <div class="error-msg" id="msg-error">Напишите сообщение</div>
+                        </div>
+                        <button type="submit" class="btn-submit" id="submit-btn">Отправить</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="faq-block">
+                <h2>Частые вопросы</h2>
+                <div class="faq-grid">
+                    <div class="faq-item">
+                        <button class="faq-question">Как забронировать тур?</button>
+                        <div class="faq-answer"><p>Оставьте заявку на сайте, и наш менеджер свяжется с вами в течение 15 минут.</p></div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">Можно ли изменить маршрут?</button>
+                        <div class="faq-answer"><p>Да, мы можем адаптировать любой маршрут под ваши пожелания.</p></div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">Что входит в стоимость тура?</button>
+                        <div class="faq-answer"><p>В стоимость входит проживание, трансфер, услуги гида и экскурсионная программа.</p></div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">Безопасно ли путешествовать с вами?</button>
+                        <div class="faq-answer"><p>Да, мы работаем с проверенными партнерами и обеспечиваем полную безопасность.</p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="toast" id="toast"></div>
+          <script src="js/contacts.js"></script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ-панель — ТурРегион</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+    <header class="site-header">
+        <a href="index.html" class="logo">ТурРегион<span>.</span></a>
+        <div class="header-right">
+            <span class="admin-name" id="admin-name">Администратор</span>
+            <button class="btn-logout" onclick="adminLogout()">Выйти</button>
+        </div>
+    </header>
+
+    <main class="admin-main">
+        <div class="admin-head">
+            <h1>Панель <span>управления</span></h1>
+        </div>
+
+        <div class="kpi-grid">
+            <div class="kpi"><span class="kpi-label">Пользователи</span><span class="kpi-value blue" id="kpi-users">0</span></div>
+            <div class="kpi"><span class="kpi-label">Маршруты</span><span class="kpi-value" id="kpi-routes">0</span></div>
+            <div class="kpi"><span class="kpi-label">Оплачено</span><span class="kpi-value green" id="kpi-paid">0</span></div>
+            <div class="kpi"><span class="kpi-label">Места</span><span class="kpi-value" id="kpi-attractions">0</span></div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" data-tab="users">Пользователи</button>
+            <button class="tab" data-tab="routes">Маршруты</button>
+            <button class="tab" data-tab="attractions">Места</button>
+        </div>
+
+        <!-- ВКЛАДКА: ЮЗЕРЫ -->
+        <div class="panel active" id="panel-users">
+            <div class="panel-toolbar">
+                <button class="btn-add" onclick="openUserModal()">+ Добавить пользователя</button>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>ID</th><th>Имя</th><th>Email</th><th>Роль</th><th>Статус</th><th>Действия</th></tr></thead>
+                    <tbody id="users-body"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ВКЛАДКА: МАРШРУТЫ -->
+        <div class="panel" id="panel-routes">
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>ID</th><th>Название</th><th>Стоимость</th><th>Статус</th><th>Действия</th></tr></thead>
+                    <tbody id="routes-body"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ВКЛАДКА: МЕСТА -->
+        <div class="panel" id="panel-attractions">
+            <div class="panel-toolbar">
+                <button class="btn-add" onclick="openAttractionModal()">+ Добавить место</button>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Фото</th><th>Название</th><th>Категория</th><th>Действия</th></tr></thead>
+                    <tbody id="attractions-body"></tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Модалка Юзера -->
+    <div class="modal-overlay" id="user-modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('user-modal')">×</button>
+            <h2 class="modal-title">Новый <span>пользователь</span></h2>
+            <form onsubmit="saveUser(event)">
+                <div class="field"><input type="text" id="user-name" placeholder="Имя" required></div>
+                <div class="field"><input type="email" id="user-email" placeholder="Email" required></div>
+                <div class="field"><input type="password" id="user-password" placeholder="Пароль" required></div>
+                <div class="field">
+                    <select id="user-role"><option value="user">Пользователь</option><option value="admin">Админ</option></select>
+                </div>
+                <button type="submit" class="btn-submit">Сохранить</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Модалка Места (С ЦЕНОЙ) -->
+    <div class="modal-overlay" id="attraction-modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('attraction-modal')">×</button>
+            <h2 class="modal-title" id="modal-title-text">Новое <span>место</span></h2>
+            <form onsubmit="saveAttraction(event)">
+                <input type="hidden" id="attr-id">
+                <div class="field"><input type="text" id="attr-name" placeholder="Название" required></div>
+                <div class="field"><input type="url" id="attr-image" placeholder="Ссылка на фото (URL)" required></div>
+                <div class="field">
+                    <select id="attr-category">
+                        <option value="Природа">Природа</option>
+                        <option value="Архитектура">Архитектура</option>
+                        <option value="История">История</option>
+                    </select>
+                </div>
+                <div class="field"><textarea id="attr-desc" placeholder="Описание" rows="3"></textarea></div>
+                <div class="field"><input type="text" id="attr-infra" placeholder="Инфраструктура (через запятую)"></div>
+                <div class="field"><input type="text" id="attr-location" placeholder="Локация"></div>
+                <div class="field"><input type="text" id="attr-season" placeholder="Сезон"></div>
+                <div class="field"><input type="text" id="attr-transport" placeholder="Как добраться"></div>
+                
+                <!-- НОВОЕ ПОЛЕ: СТОИМОСТЬ -->
+                <div class="field"><input type="text" id="attr-price" placeholder="Стоимость (например, 600 ₽ или Бесплатно)"></div>
+
+                <div class="field-row">
+                    <div class="field"><input type="number" step="any" id="attr-lat" placeholder="Широта (61.5)"></div>
+                    <div class="field"><input type="number" step="any" id="attr-lng" placeholder="Долгота (30.6)"></div>
+                </div>
+
+                <button type="submit" class="btn-submit">Сохранить</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+      <script src="js/admin.js"></script>
+</body>
+</html>

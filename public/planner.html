@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Планировщик — ТурРегион</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine@latest/dist/leaflet-routing-machine.css" />
+    <link rel="stylesheet" href="css/planner.css">
+
+</head>
+<body>
+    <header class="site-header">
+        <a href="index.html" class="logo">ТурРегион.</a>
+        <nav class="main-nav">
+            <a href="index.html">Главная</a>
+            <a href="attraction.html">Места</a>
+            <a href="planner.html" class="active">Маршруты</a>
+            <a href="contacts.html">Контакты</a>
+            <a href="profile.html">Профиль</a>
+        </nav>
+    </header>
+
+    <main class="planner-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Выберите<br>локации</h2>
+            </div>
+            
+            <div class="meeting-point-box">
+                <div class="meeting-icon-wrapper">
+                    <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+                </div>
+                <div class="meeting-text">
+                    <span>Место встречи</span>
+                    <strong>г. Петрозаводск</strong>
+                    <small>Пл. Ленина, 2</small>
+                </div>
+            </div>
+
+            <div class="places-list" id="places-list">
+                <p style="text-align:center; color:var(--gray); padding: 20px;">Загрузка мест...</p>
+            </div>
+        </aside>
+
+        <section class="map-wrapper">
+            <div class="map-header">
+                <h1>Карта маршрута</h1>
+                <button class="save-btn" onclick="saveRoute()">Сохранить</button>
+            </div>
+            
+            <div id="map"></div>
+
+            <div class="stats-panel">
+                <div class="stat-item">
+                    <span>Локаций</span>
+                    <strong id="stat-count">0</strong>
+                </div>
+                <div class="stat-item">
+                    <span>Дистанция</span>
+                    <strong id="stat-distance">0 км</strong>
+                </div>
+                <div class="stat-item">
+                    <span>Транспорт</span>
+                    <strong id="stat-transport" style="color: var(--blue); font-size: 1.1rem;">—</strong>
+                </div>
+                <div class="stat-item">
+                    <span>Время</span>
+                    <strong id="stat-time">0 ч</strong>
+                </div>
+                <div class="stat-item round-trip-badge">
+                    <span>Тип поездки</span>
+                    <strong>Туда и обратно</strong>
+                </div>
+                <div class="total-price stat-item">
+                    <span>Стоимость</span>
+                    <strong id="stat-price">0 ₽</strong>
+                </div>
+            </div>
+        </section>
+    </main>
+
+       <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet-routing-machine@latest/dist/leaflet-routing-machine.js"></script>
+   <script src="js/planner.js"></script>
+</body>
+</html>

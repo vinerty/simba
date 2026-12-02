@@ -1,0 +1,17 @@
+.error-main { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 4rem 2rem; position: relative; z-index: 1; }
+.error-code { font-family: 'Playfair Display', serif; font-size: clamp(8rem, 25vw, 18rem); font-weight: 400; line-height: 0.8; letter-spacing: -0.04em; color: transparent; -webkit-text-stroke: 2px var(--black); margin-bottom: 2rem; position: relative; }
+.error-code::after { content: '404'; position: absolute; inset: 0; color: var(--blue); -webkit-text-stroke: 0; clip-path: polygon(0 40%, 100% 60%, 100% 70%, 0 50%); opacity: 0.15; }
+.error-title { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 400; line-height: 1.1; margin-bottom: 1rem; }
+.error-title span { color: var(--blue); font-style: italic; }
+.error-desc { font-size: 1rem; line-height: 1.7; color: var(--gray); max-width: 480px; margin-bottom: 2.5rem; }
+.error-actions { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+.btn-primary { padding: 1rem 2rem; background: var(--blue); color: #fff; text-decoration: none; font-weight: 600; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.1em; transition: background 0.3s, transform 0.2s; border: none; cursor: pointer; }
+.btn-primary:hover { background: var(--black); transform: translateY(-2px); }
+.btn-secondary { padding: 1rem 2rem; background: transparent; color: var(--black); text-decoration: none; font-weight: 600; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.1em; border: 1px solid var(--black); transition: all 0.3s; }
+.btn-secondary:hover { background: var(--black); color: #fff; }
+.error-footer { padding: 2rem; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--gray); border-top: 1px solid var(--border); text-align: center; position: relative; z-index: 1; }
+.error-footer i { font-style: normal; color: var(--blue); }
+@media (max-width: 600px) {
+    .error-actions { flex-direction: column; width: 100%; max-width: 300px; }
+    .btn-primary, .btn-secondary { width: 100%; text-align: center; }
+}

@@ -1,0 +1,66 @@
+ :root { --blue: #2b4cff; --black: #111; --gray: #666; --bg: #f9f9f9; --border: #e5e5e5; --green: #1a8f4a; --red: #c0392b; --yellow: #b8860b; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { background: var(--bg); color: var(--black); font-family: 'Inter', sans-serif; overflow-x: hidden; position: relative; min-height: 100vh; }
+        .bg-topography { position: fixed; top: -20%; right: -20%; width: 140%; height: 140%; pointer-events: none; z-index: -1; opacity: 0.6; }
+        
+        .site-header { border-bottom: 1px solid var(--black); padding: 1.5rem 4rem; display: flex; justify-content: space-between; align-items: center; height: 80px; background: var(--black); color: #fff; position: sticky; top: 0; z-index: 100; }
+        .logo { font-weight: 600; text-transform: uppercase; letter-spacing: 1px; text-decoration: none; color: #fff; font-size: 1.2rem; }
+        .logo span { color: var(--blue); }
+        .header-right { display: flex; align-items: center; gap: 2rem; }
+        .admin-name { font-size: 0.85rem; color: #fff; opacity: 0.8; }
+        .btn-logout { background: transparent; border: 1px solid rgba(255,255,255,0.3); color: #fff; padding: 0.5rem 1rem; font-family: inherit; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; cursor: pointer; transition: all 0.3s; }
+        .btn-logout:hover { border-color: var(--red); color: var(--red); }
+
+        .admin-main { max-width: 1440px; margin: 0 auto; padding: 3rem 2rem 5rem; position: relative; z-index: 1; }
+        .admin-head { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1px solid var(--black); padding-bottom: 1.5rem; margin-bottom: 2.5rem; }
+        .admin-head h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 400; line-height: 1; }
+        .admin-head h1 span { color: var(--blue); font-style: italic; }
+        
+        .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-bottom: 3rem; }
+        .kpi { border: 1px solid var(--border); background: #fff; padding: 1.5rem; display: flex; flex-direction: column; gap: 0.4rem; }
+        .kpi-label { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--gray); font-weight: 600; }
+        .kpi-value { font-family: 'Playfair Display', serif; font-style: italic; font-size: 2.2rem; color: var(--black); line-height: 1; }
+        .kpi-value.blue { color: var(--blue); }
+        .kpi-value.green { color: var(--green); }
+
+        .tabs { display: flex; border-bottom: 1px solid var(--black); margin-bottom: 2rem; }
+        .tab { background: none; border: none; padding: 1rem 1.5rem; font-family: inherit; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; color: var(--gray); cursor: pointer; transition: all 0.3s; position: relative; }
+        .tab.active { color: var(--blue); }
+        .tab.active::after { content: ''; position: absolute; bottom: -1px; left: 0; width: 100%; height: 2px; background: var(--blue); }
+
+        .panel { display: none; }
+        .panel.active { display: block; }
+
+        .panel-toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+        .btn-add { background: var(--blue); color: #fff; border: none; padding: 0.7rem 1.4rem; font-size: 0.72rem; text-transform: uppercase; font-weight: 600; cursor: pointer; }
+        .btn-add:hover { background: var(--black); }
+
+        .table-wrap { border: 1px solid var(--border); background: #fff; overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; min-width: 720px; }
+        thead th { text-align: left; padding: 1rem 1.2rem; font-size: 0.6rem; text-transform: uppercase; color: var(--gray); border-bottom: 1px solid var(--black); background: #fafafa; }
+        tbody td { padding: 1rem 1.2rem; font-size: 0.85rem; border-bottom: 1px solid var(--border); vertical-align: middle; }
+        
+        .badge { display: inline-block; font-size: 0.6rem; font-weight: 600; padding: 0.3rem 0.6rem; border: 1px solid var(--gray); }
+        .badge.green { border-color: var(--green); color: var(--green); }
+        .badge.blue { border-color: var(--blue); color: var(--blue); }
+
+        .row-actions { display: flex; gap: 0.4rem; justify-content: flex-end; }
+        .act-btn { background: transparent; border: 1px solid var(--border); color: var(--gray); padding: 0.4rem 0.7rem; font-size: 0.6rem; text-transform: uppercase; cursor: pointer; }
+        .act-btn.edit:hover { border-color: var(--blue); color: var(--blue); }
+        .act-btn.danger:hover { border-color: var(--red); color: var(--red); }
+
+        .modal-overlay { position: fixed; inset: 0; background: rgba(20, 30, 25, 0.8); display: flex; justify-content: center; align-items: center; z-index: 1000; opacity: 0; pointer-events: none; transition: 0.3s; }
+        .modal-overlay.active { opacity: 1; pointer-events: all; }
+        .modal-content { background: var(--bg); width: 100%; max-width: 480px; padding: 2.5rem; position: relative; border: 1px solid var(--black); max-height: 90vh; overflow-y: auto; }
+        .modal-close { position: absolute; top: 1rem; right: 1rem; background: none; border: none; font-size: 1.8rem; cursor: pointer; color: var(--gray); }
+        .modal-title { font-family: 'Playfair Display', serif; font-size: 1.8rem; margin-bottom: 1.5rem; }
+        .modal-title span { color: var(--blue); font-style: italic; }
+
+        .field { margin-bottom: 1.4rem; }
+        .field input, .field select, .field textarea { width: 100%; border: none; border-bottom: 1px solid var(--border); background: transparent; padding: 0.7rem 0; font-family: inherit; font-size: 0.95rem; outline: none; resize: vertical; }
+        .field textarea { min-height: 60px; }
+        .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .btn-submit { width: 100%; padding: 1rem; background: var(--blue); color: #fff; border: none; font-weight: 600; text-transform: uppercase; font-size: 0.75rem; cursor: pointer; margin-top: 1rem; }
+        
+        .toast { position: fixed; bottom: 2rem; left: 50%; transform: translate(-50%, 20px); background: var(--black); color: #fff; padding: 1rem 1.8rem; font-size: 0.85rem; z-index: 2000; opacity: 0; pointer-events: none; transition: 0.4s; border-left: 3px solid var(--blue); }
+        .toast.show { opacity: 1; transform: translate(-50%, 0); }

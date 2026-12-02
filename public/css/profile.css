@@ -1,0 +1,311 @@
+  :root { --blue: #2b4cff; --black: #111; --gray: #666; --bg: #f9f9f9; --border: #e5e5e5; --green: #1a8f4a; --red: #c0392b; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { background: var(--bg); color: var(--black); font-family: 'Inter', sans-serif; overflow-x: hidden; position: relative; min-height: 100vh; }
+        .bg-topography { position: fixed; top: -20%; right: -20%; width: 140%; height: 140%; pointer-events: none; z-index: -1; opacity: 0.6; transition: transform 0.2s ease-out; }
+        
+        .site-header { border-bottom: 1px solid var(--black); padding: 1.5rem 4rem; display: flex; justify-content: space-between; align-items: center; height: 80px; background: rgba(249, 249, 249, 0.85); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 100; }
+        .logo { font-weight: 600; text-transform: uppercase; letter-spacing: 1px; text-decoration: none; color: var(--black); font-size: 1.2rem; }
+        .main-nav { display: flex; gap: 2rem; align-items: center; }
+        .main-nav a { color: var(--gray); text-decoration: none; font-size: 0.9rem; transition: color 0.3s; }
+        .main-nav a:hover, .main-nav a.active { color: var(--blue); font-weight: 600; }
+        
+        .btn-logout { background: transparent; border: 1px solid var(--border); color: var(--gray); padding: 0.5rem 1rem; font-family: inherit; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; cursor: pointer; transition: all 0.3s; margin-left: 1rem; }
+        .btn-logout:hover { border-color: var(--red); color: var(--red); }
+
+        .profile-main { max-width: 1300px; margin: 0 auto; padding: 5rem 2rem 6rem; position: relative; z-index: 1; }
+        .profile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start; }
+
+        .avatar-col { position: sticky; top: 120px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+        .avatar-frame { position: relative; width: 280px; height: 280px; margin-bottom: 1.8rem; }
+        .avatar-frame::before { content: ''; position: absolute; inset: -14px; border-radius: 50%; border: 1px dashed var(--blue); opacity: 0.5; }
+        .avatar-frame::after { content: ''; position: absolute; inset: -26px; border-radius: 50%; border: 1px solid var(--border); }
+        .avatar-frame img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: 2px solid var(--black); filter: saturate(1.05) contrast(1.02); transition: transform 0.6s ease; }
+        .avatar-frame:hover img { transform: scale(1.03); }
+
+        .avatar-name { font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 4vw, 3.2rem); font-weight: 400; line-height: 1; margin-bottom: 0.6rem; }
+        .avatar-name span { color: var(--blue); font-style: italic; }
+        .avatar-role { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--gray); margin-bottom: 1.8rem; }
+        .avatar-caption { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--gray); display: flex; gap: 1.5rem; }
+
+        .content-col { display: flex; flex-direction: column; gap: 2.5rem; }
+        .divider { width: 100%; height: 1px; background: var(--border); }
+        .manifesto { font-size: 1rem; line-height: 1.8; color: var(--gray); max-width: 460px; }
+        .manifesto strong { color: var(--black); font-weight: 500; }
+
+        .facts { display: flex; gap: 3rem; }
+        .fact { display: flex; flex-direction: column; gap: 0.2rem; }
+        .fact .num { font-family: 'Playfair Display', serif; font-style: italic; font-size: 2.2rem; color: var(--blue); line-height: 1; }
+        .fact .cap { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gray); }
+
+        .routes-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1.5rem; }
+        .routes-head .section-label { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--gray); font-weight: 600; }
+        .btn-add { background: none; border: none; font-family: inherit; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; color: var(--blue); cursor: pointer; padding: 0; transition: opacity 0.3s; text-decoration: none; }
+        .btn-add:hover { opacity: 0.7; }
+
+        /* ================= КАРТОЧКИ ================= */
+        .routes-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .route-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            padding: 1.2rem 1.5rem;
+            position: relative;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+        }
+
+        .route-card:hover {
+            border-color: var(--blue);
+            box-shadow: 0 5px 20px rgba(43,76,255,0.06);
+        }
+
+        /* Если маршрут не оплачен, добавляем легкий акцент слева */
+        .route-card.unpaid {
+            border-left: 4px solid var(--blue);
+        }
+
+        .route-card .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .route-card .title-block h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            line-height: 1.1;
+            color: var(--black);
+            margin-bottom: 0.3rem;
+        }
+
+        .route-card .title-block .price {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--blue);
+        }
+
+        .status-badge {
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 600;
+            padding: 0.3rem 0.8rem;
+            border: 1px solid var(--border);
+            color: var(--gray);
+        }
+
+        .status-badge.paid {
+            border-color: var(--green);
+            color: var(--green);
+            background: #f0fdf4;
+        }
+
+        .route-details {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            border-top: 1px dashed var(--border);
+            padding-top: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+        }
+
+        .detail-row span:first-child {
+            color: var(--gray);
+            flex-shrink: 0;
+            margin-right: 1rem;
+        }
+
+        .detail-row span:last-child {
+            font-weight: 500;
+            color: var(--black);
+            text-align: right;
+        }
+
+        .route-card .card-actions {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center; /* Выравниваем элементы по центру по вертикали */
+            gap: 0.8rem;
+            margin-top: 1.5rem;
+        }
+
+        /* ================= КРАСИВЫЙ БЛОК ОПЛАТЫ ================= */
+        
+        .pay-alert {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: #f0f4ff; /* Светло-синий фон */
+            color: var(--blue);
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-right: auto; /* Прижимает блок влево, а кнопки вправо */
+        }
+
+        .pay-alert svg {
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+        }
+
+        /* Кнопки действий */
+        .btn-action {
+            background: var(--black);
+            color: #fff;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            font-family: inherit;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-radius: 2px;
+        }
+
+        .btn-action:hover {
+            background: var(--blue);
+            transform: translateY(-1px);
+        }
+
+        /* Специальный стиль для кнопки "Оплатить" на неоплаченной карточке */
+        .btn-action.pay-btn {
+            background: var(--blue);
+            color: #fff;
+            box-shadow: 0 4px 10px rgba(43,76,255,0.2);
+        }
+
+        .btn-action.pay-btn:hover {
+            background: #1a3acb;
+            box-shadow: 0 6px 15px rgba(43,76,255,0.3);
+        }
+
+        .btn-action.delete {
+            background: transparent;
+            color: var(--gray);
+            border: 1px solid var(--border);
+        }
+
+        .btn-action.delete:hover {
+            border-color: var(--red);
+            color: var(--red);
+            background: rgba(192, 57, 43, 0.05);
+            transform: none;
+        }
+
+        .empty-state { padding: 2rem 0; color: var(--gray); font-size: 0.9rem; text-align: center; }
+        .empty-state a { color: var(--blue); text-decoration: none; font-weight: 600; }
+
+        /* МОДАЛЬНЫЕ ОКНА */
+        .modal-overlay { position: fixed; inset: 0; background: rgba(20, 30, 25, 0.8); backdrop-filter: blur(5px); display: flex; justify-content: center; align-items: center; z-index: 1000; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; padding: 1rem; }
+        .modal-overlay.active { opacity: 1; pointer-events: all; }
+        
+        .modal-content { 
+            background: #fff; 
+            width: 100%; 
+            max-width: 480px; 
+            padding: 2.5rem; 
+            position: relative; 
+            transform: translateY(20px); 
+            transition: transform 0.3s ease; 
+            border: 1px solid var(--black); 
+            box-shadow: 10px 10px 0 rgba(0,0,0,0.1); 
+            max-height: 90vh; 
+            overflow-y: auto; 
+        }
+        .modal-overlay.active .modal-content { transform: translateY(0); }
+        
+        .modal-close { position: absolute; top: 1.5rem; right: 1.5rem; background: none; border: none; font-size: 1.8rem; cursor: pointer; color: var(--gray); line-height: 1; transition: color 0.3s; }
+        .modal-close:hover { color: var(--black); }
+        
+        .modal-title { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 400; margin-bottom: 0.5rem; }
+        .modal-title span { color: var(--blue); font-style: italic; }
+        .modal-sub { color: var(--gray); font-size: 0.9rem; line-height: 1.5; margin-bottom: 2rem; }
+
+        /* Стили для окна УСПЕХА */
+        #success-modal .modal-content { max-width: 400px; text-align: center; }
+        #success-modal .modal-title span { color: var(--green); }
+        .success-icon { font-size: 3.5rem; color: var(--green); margin-bottom: 1rem; line-height: 1; }
+        .success-details { background: var(--bg); padding: 1.2rem; border: 1px solid var(--border); margin-bottom: 1.5rem; text-align: left; border-radius: 4px; }
+        .success-label { font-size: 0.7rem; color: var(--gray); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.5rem; display: block; }
+        .success-route-name { font-weight: 600; font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--black); display: block; }
+        .success-info-row { font-size: 0.9rem; color: var(--black); margin-bottom: 0.3rem; }
+        .success-info-row strong { font-weight: 600; }
+
+        .time-slots-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 2rem; }
+        .time-slot { border: 1px solid var(--border); background: var(--bg); padding: 1rem; text-align: center; cursor: pointer; transition: all 0.2s; }
+        .time-slot:hover { border-color: var(--blue); }
+        .time-slot.selected { border-color: var(--blue); background: #f0f4ff; box-shadow: inset 0 0 0 1px var(--blue); }
+        .time-slot .date { font-weight: 600; font-size: 0.95rem; margin-bottom: 0.2rem; }
+        .time-slot .time { font-size: 0.8rem; color: var(--gray); }
+
+        .payment-fields { display: none; }
+        .payment-fields.active { display: block; }
+
+        .field { position: relative; margin-bottom: 1.6rem; }
+        .field input { width: 100%; border: none; border-bottom: 1px solid var(--border); background: transparent; padding: 0.8rem 0; font-family: inherit; font-size: 1rem; color: var(--black); outline: none; transition: border-color 0.3s; }
+        .field input:focus { border-bottom-color: var(--blue); }
+        .field label { position: absolute; top: 0.8rem; left: 0; color: var(--gray); font-size: 1rem; pointer-events: none; transition: all 0.3s; }
+        .field input:focus ~ label, .field input:not(:placeholder-shown) ~ label { top: -10px; font-size: 0.68rem; color: var(--blue); font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; }
+        .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; }
+        
+        .error-text { color: var(--red); font-size: 0.75rem; margin-top: -0.5rem; margin-bottom: 1rem; display: none; }
+        .error-text.show { display: block; }
+
+        .pay-summary { display: flex; justify-content: space-between; align-items: baseline; padding: 1rem 0; border-top: 1px dashed var(--border); border-bottom: 1px dashed var(--border); margin-bottom: 1.5rem; }
+        .pay-summary .lbl { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gray); }
+        .pay-summary .sum { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--black); font-weight: 600; }
+
+        .btn-submit { width: 100%; padding: 1.1rem; background: var(--black); color: #fff; border: none; font-family: inherit; font-weight: 600; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.1em; cursor: pointer; transition: background 0.3s; }
+        .btn-submit:hover { background: var(--blue); }
+        .btn-submit:disabled { background: #ccc; cursor: not-allowed; }
+
+        .toast { position: fixed; bottom: 2rem; left: 50%; transform: translate(-50%, 20px); background: var(--black); color: #fff; padding: 1rem 1.8rem; font-size: 0.85rem; z-index: 2000; opacity: 0; pointer-events: none; transition: all 0.4s ease; border-left: 3px solid var(--blue); }
+        .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+        @media (max-width: 1024px) {
+            .profile-grid { grid-template-columns: 1fr; gap: 3rem; }
+            .avatar-col { position: static; }
+            .site-header { padding: 1.5rem 2rem; }
+            .profile-main { padding: 3rem 1.5rem 4rem; }
+        }
+        @media (max-width: 600px) {
+            .site-header { flex-direction: column; height: auto; gap: 1rem; padding-bottom: 1rem; }
+            .main-nav { flex-wrap: wrap; justify-content: center; }
+            .btn-logout { margin-left: 0; margin-top: 0.5rem; width: 100%; }
+            .facts { gap: 2rem; }
+            .modal-content { padding: 2rem 1.5rem; }
+            .field-row { grid-template-columns: 1fr; gap: 0; }
+            .avatar-frame { width: 220px; height: 220px; }
+            .time-slots-grid { grid-template-columns: 1fr; }
+            .route-card .card-top { flex-direction: column; gap: 0.5rem;}
+            
+            /* На мобильных делаем блок действий вертикальным для удобства */
+            .route-card .card-actions { 
+                flex-direction: column; 
+                align-items: stretch; 
+                gap: 0.6rem;
+            }
+            .pay-alert { 
+                margin-right: 0; 
+                justify-content: center; 
+                margin-bottom: 0.2rem;
+            }
+            .btn-action { width: 100%; text-align: center; }
+        }

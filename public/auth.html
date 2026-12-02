@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход — ТурРегион</title>
+    <meta http-equiv="Content-Security-Policy" content="default-src * 'unsafe-inline' 'unsafe-eval'; img-src * data:; script-src * 'unsafe-inline' 'unsafe-eval'; style-src * 'unsafe-inline';">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">   
+    <link rel="stylesheet" href="css/auth.css">
+    
+</head>
+<body>
+    <header class="site-header">
+        <a href="index.html" class="logo">ТурРегион.</a>
+        <nav class="main-nav">
+            <a href="index.html">Главная</a>
+            <a href="attraction.html">Места</a>
+            <a href="planner.html">Маршруты</a>
+            <a href="contacts.html">Контакты</a>
+            <a href="profile.html">Профиль</a>
+        </nav>
+    </header>
+
+    <main class="auth-layout">
+        <div class="auth-visual" id="authVisual">
+            <div class="visual-text" id="visualText">
+                <h2>Начни свое<br>путешествие</h2>
+            </div>
+        </div>
+
+        <div class="auth-form-wrapper">
+            <div class="form-container">
+                <div class="auth-tabs">
+                    <button class="auth-tab active" onclick="switchAuthTab('login')">Вход</button>
+                    <button class="auth-tab" onclick="switchAuthTab('register')">Регистрация</button>
+                </div>
+
+                <!-- Форма Входа -->
+                <form id="login-form" onsubmit="handleAuth(event, 'login')">
+                    <div class="form-group">
+                        <input type="email" id="login-email" class="form-control" placeholder="Email" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="login-password" class="form-control" placeholder="Пароль" required>
+                    </div>
+                    <div class="form-error" id="login-error">Неверный email или пароль</div>
+                    <button type="submit" class="btn-submit">Войти в аккаунт</button>
+                </form>
+
+                <!-- Форма Регистрации -->
+                <form id="register-form" style="display: none;" onsubmit="handleAuth(event, 'register')">
+                    <div class="form-group">
+                        <input type="text" id="register-name" class="form-control" placeholder="Ваше имя" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="register-email" class="form-control" placeholder="Email" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="register-password" class="form-control" placeholder="Пароль (мин. 6 символов)" minlength="6" required>
+                    </div>
+                    <div class="form-error" id="register-error">Заполните все поля корректно</div>
+                    <button type="submit" class="btn-submit">Зарегистрироваться</button>
+                </form>
+
+                <div class="admin-hint">
+                
+                </div>
+            </div>
+        </div>
+    </main>
+           <script src="js/auth.js"></script>
+</body>
+</html>

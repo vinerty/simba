@@ -1,0 +1,96 @@
+  :root { --blue: #2b4cff; --black: #111; --gray: #666; --bg: #f9f9f9; --border: #ccc; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { background: var(--bg); color: var(--black); font-family: 'Inter', sans-serif; }
+
+        .site-header { border-bottom: 1px solid var(--black); padding: 1.5rem 4rem; display: flex; justify-content: space-between; align-items: center; height: 80px; background: #fff; position: sticky; top: 0; z-index: 100; }
+        .logo { font-weight: 600; text-transform: uppercase; letter-spacing: 1px; text-decoration: none; color: var(--black); font-size: 1.2rem; }
+        .main-nav { display: flex; gap: 2rem; }
+        .main-nav a { color: var(--gray); text-decoration: none; font-size: 0.9rem; transition: color 0.3s; }
+        .main-nav a:hover, .main-nav a.active { color: var(--blue); font-weight: 600; }
+
+        .auth-layout { display: grid; grid-template-columns: 1fr 1fr; height: calc(100vh - 80px); }
+
+        /* ===== ВИЗУАЛЬНАЯ ПАНЕЛЬ ===== */
+        .auth-visual {
+            position: relative;
+            overflow: hidden;
+            background-color: #1a1a1a;
+        }
+
+        /* Оба фоновых слоя абсолютно позиционированы и растянуты на 100% панели */
+        .auth-visual::before,
+        .auth-visual::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-position: center;
+            background-size: cover;
+            background-repeat: no-repeat;
+            transition: opacity 0.4s ease-in-out;
+        }
+
+        /* Фон для ВХОДА — полностью непрозрачный */
+        .auth-visual::before {
+            background-image: url('https://kartin.papik.pro/uploads/posts/2023-07/1689194619_kartin-papik-pro-p-kartinki-ozero-baikal-samie-krasivie-8.jpg');
+            opacity: 1;
+        }
+
+        /* Фон для РЕГИСТРАЦИИ — полупрозрачный (45%) */
+        .auth-visual::after {
+            background-image: url('https://mf.b37mrtl.ru/rbthmedia/images/2020.10/original/5f75ed9885600a76d01899eb.jpg');
+            opacity: 0;
+        }
+
+        /* При активной регистрации: вход уходит, регистрация появляется с прозрачностью 0.45 */
+        .auth-visual.register-bg::before { opacity: 0; }
+        .auth-visual.register-bg::after  { opacity: 0.45; }
+
+        /* ===== ТЕКСТ: всегда на одном и том же месте ===== */
+        .visual-text {
+            position: absolute;
+            bottom: 4rem;
+            left: 4rem;
+            color: #fff;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.35);
+            z-index: 2;
+        }
+        .visual-text h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 400;
+            line-height: 1.1;
+        }
+
+        .auth-form-wrapper { display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 4rem; background: #fff; }
+        .form-container { width: 100%; max-width: 400px; }
+
+        .auth-tabs { display: flex; gap: 2rem; margin-bottom: 3rem; border-bottom: 1px solid var(--border); }
+        .auth-tab { background: none; border: none; padding: 1rem 0; font-size: 1.1rem; font-family: 'Inter', sans-serif; font-weight: 500; color: var(--gray); cursor: pointer; transition: color 0.3s; position: relative; }
+        .auth-tab.active { color: var(--blue); }
+        .auth-tab.active::after { content: ''; position: absolute; bottom: -1px; left: 0; width: 100%; height: 2px; background: var(--blue); }
+
+        .form-group { margin-bottom: 2.5rem; }
+        .form-control {
+            width: 100% !important; border: none !important; border-bottom: 1px solid var(--border) !important;
+            border-radius: 0 !important; background: transparent !important; padding: 1rem 0 !important;
+            font-family: inherit !important; font-size: 1rem !important; color: var(--black) !important;
+            outline: none !important; box-shadow: none !important; transition: border-color 0.3s !important;
+        }
+        .form-control::placeholder { color: var(--gray) !important; opacity: 1 !important; }
+        .form-control:focus { border-bottom-color: var(--blue) !important; background: transparent !important; }
+
+        .btn-submit { width: 100%; padding: 1.2rem; background: var(--black); color: #fff; border: none; font-weight: 600; text-transform: uppercase; font-size: 0.9rem; letter-spacing: 0.1em; cursor: pointer; transition: background 0.3s; margin-top: 1rem; }
+        .btn-submit:hover { background: var(--blue); }
+
+        .form-error { color: #c0392b; font-size: 0.85rem; margin-top: -1.5rem; margin-bottom: 1.5rem; display: none; }
+        .form-error.show { display: block; }
+
+        .admin-hint { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px dashed var(--border); font-size: 0.75rem; color: var(--gray); line-height: 1.6; }
+        .admin-hint strong { color: var(--black); }
+
+        @media (max-width: 1024px) {
+            .auth-layout { grid-template-columns: 1fr; }
+            .auth-visual { display: none; }
+            .auth-form-wrapper { padding: 2rem; }
+            .site-header { padding: 1.5rem 2rem; }
+        }

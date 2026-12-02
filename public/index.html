@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ТурРегион — Главная</title>
+    <meta http-equiv="Content-Security-Policy" content="default-src * 'unsafe-inline' 'unsafe-eval'; img-src * data:; script-src * 'unsafe-inline' 'unsafe-eval'; style-src * 'unsafe-inline';">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+     <link rel="stylesheet" href="css/index.css">
+   
+</head>
+<body>
+
+    <svg class="bg-topography" viewBox="0 0 1000 1000" fill="none" xmlns="http://www.w3.org/2000/svg" id="topo-bg">
+        <path d="M-100 200 C 100 100, 300 300, 500 200 C 700 100, 900 300, 1100 200" stroke="#e5e5e5" stroke-width="2"/>
+        <path d="M-100 300 C 100 200, 300 400, 500 300 C 700 200, 900 400, 1100 300" stroke="#e5e5e5" stroke-width="2"/>
+        <path d="M-100 400 C 100 300, 300 500, 500 400 C 700 300, 900 500, 1100 400" stroke="#e5e5e5" stroke-width="2"/>
+        <path d="M-100 500 C 100 400, 300 600, 500 500 C 700 400, 900 600, 1100 500" stroke="#2b4cff" stroke-width="2" stroke-opacity="0.1"/>
+    </svg>
+
+    <header class="site-header">
+        <a href="index.html" class="logo">ТурРегион.</a>
+        <nav class="main-nav">
+            <a href="index.html" class="active">Главная</a>
+            <a href="attraction.html">Места</a>
+            <a href="planner.html">Маршруты</a>
+            <a href="contacts.html">Контакты</a>
+            <a href="profile.html">Профиль</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="hero">
+            <div>
+                <h1>Исследуй<br><span>красоту</span><br>Севера</h1>
+                <p>Откройте для себя уникальные места, составьте идеальный маршрут и наслаждайтесь путешествием.</p>
+                <button class="hero-btn" onclick="location.href='attraction.html'">Смотреть места</button>
+            </div>
+            <img class="hero-image" src="https://kartin.papik.pro/uploads/posts/2023-07/1689194619_kartin-papik-pro-p-kartinki-ozero-baikal-samie-krasivie-8.jpg" alt="Природа">
+        </section>
+
+
+        <div class="marquee-stats">
+            <span>
+                50+ уникальных мест <i>·</i> Проверенные гиды <i>·</i> Индивидуальные маршруты <i>·</i> Безопасные путешествия <i>·</i> 50+ уникальных мест <i>·</i> Проверенные гиды <i>·</i> Индивидуальные маршруты <i>·</i> Безопасные путешествия <i>·</i>
+            </span>
+        </div>
+
+  
+        <section class="catalog-section">
+            <div class="vertical-text">Каталог</div>
+
+            <div class="catalog-content">
+                <h2 class="catalog-title">Куда отправиться</h2>
+                
+                <div class="masonry-grid">
+                    <a href="attraction.html#place-1" class="grid-card card-1">
+                        <img src="https://legendtour.ru/foto/rus/baikal/09004.jpg">
+                        <div class="card-content">
+                            <h3>Остров Ольхон</h3>
+                            <p>Самый большой остров на Байкале.</p>
+                        </div>
+                    </a>
+                    <a href="attraction.html#place-2" class="grid-card card-2">
+                        <img src="https://avatars.mds.yandex.net/i?id=8f9d24b44c252c32baf52dbd2105a146_l-17657794-images-thumbs&n=13">
+                        <div class="card-content">
+                            <h3>Рускеала</h3>
+                            <p>Мраморный каньон.</p>
+                        </div>
+                    </a>
+                    <a href="attraction.html#place-3" class="grid-card card-3">
+                        <img src="https://avatars.mds.yandex.net/i?id=a127caa873519afec0f7e0e087b31752_l-4841402-images-thumbs&n=13">
+                        <div class="card-content">
+                            <h3>Кивач</h3>
+                            <p>Вековые леса.</p>
+                        </div>
+                    </a>
+                    <a href="attraction.html#place-4" class="grid-card card-4">
+                        <img src="https://sun1-14.vkuserphoto.ru/impf/GEtnz5CHZuBj0YxLrFXPpUuGStH4Iv3T-k4z8A/IfpZ074GBtg.jpg?size=1920x768&quality=95&crop=0,0,1920,767&sign=a75736a13cd7aed3016c7f643b2aa671&type=cover_group">
+                        <div class="card-content">
+                            <h3>Валаам</h3>
+                            <p>Остров-монастырь.</p>
+                        </div>
+                    </a>
+                    <a href="attraction.html#place-5" class="grid-card card-5">
+                        <img src="https://avatars.mds.yandex.net/i?id=fe58e0a000995312f4b23886242dcc7b_l-5314995-images-thumbs&n=13" >
+                        <div class="card-content">
+                            <h3>Шхеры</h3>
+                            <p>Скалистые острова.</p>
+                        </div>
+                    </a>
+                    <a href="attraction.html#place-6" class="grid-card card-6">
+                        <img src="https://thb.tildacdn.com/tild6566-3161-4539-a466-353930363832/-/resize/504x/___1.jpg">
+                        <div class="card-content">
+                            <h3>Сортавала</h3>
+                            <p>Северный модерн.</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="earth-section">
+            <div class="earth-text">
+                <h2>Исследуй мир</h2>
+                <p>Вращай планету мышкой</p>
+            </div>
+            <div id="canvas-container"></div>
+        </section>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/index.js"></script>
+</body>
+</html>

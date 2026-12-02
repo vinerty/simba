@@ -1,0 +1,339 @@
+ :root { 
+            --blue: #2b4cff; 
+            --black: #111; 
+            --gray: #666; 
+            --bg: #f9f9f9; 
+            --border: #e5e5e5; 
+            --red: #c0392b;
+        }
+        
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body { 
+            background: var(--bg); 
+            color: var(--black); 
+            font-family: 'Inter', sans-serif; 
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .bg-topography {
+            position: fixed;
+            top: -20%; right: -20%;
+            width: 140%; height: 140%;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.6;
+            transition: transform 0.2s ease-out;
+        }
+
+        .site-header { 
+            border-bottom: 1px solid var(--black); 
+            padding: 1.5rem 4rem; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            height: 80px; 
+            background: rgba(249, 249, 249, 0.85);
+            backdrop-filter: blur(10px);
+            position: sticky; top: 0; z-index: 100; 
+        }
+        .logo { font-weight: 600; text-transform: uppercase; letter-spacing: 1px; text-decoration: none; color: var(--black); font-size: 1.2rem; }
+        .main-nav { display: flex; gap: 2rem; }
+        .main-nav a { color: var(--gray); text-decoration: none; font-size: 0.9rem; transition: color 0.3s; }
+        .main-nav a:hover, .main-nav a.active { color: var(--blue); font-weight: 600; }
+
+        /* ================= ВЕРХНЯЯ ЧАСТЬ ================= */
+        .hero-container {
+            max-width: 1400px;
+            margin: 3rem auto 3rem; 
+            padding: 0 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-section {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1.5fr;
+            border: 1px solid var(--border);
+            background: #fff;
+        }
+
+        .hero-text {
+            padding: 5rem 4rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-right: 1px solid var(--border);
+        }
+
+        .hero-text h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3.5rem, 5vw, 5rem);
+            font-weight: 400;
+            line-height: 1.1;
+            margin-bottom: 2rem;
+        }
+
+        .hero-text h1 span { color: var(--blue); font-style: italic; }
+        
+        .hero-text p {
+            color: var(--gray);
+            font-size: 1.05rem;
+            line-height: 1.6;
+            max-width: 400px;
+        }
+
+        .hero-vertical {
+            border-right: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .hero-vertical span {
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            font-size: 1.4rem;
+            letter-spacing: 0.6em;
+            text-transform: uppercase;
+            color: var(--blue);
+            font-weight: 500;
+        }
+
+        .hero-image {
+            background: url('https://kartin.papik.pro/uploads/posts/2023-07/1689194619_kartin-papik-pro-p-kartinki-ozero-baikal-samie-krasivie-8.jpg') center/cover;
+            filter: grayscale(100%) contrast(1.2);
+            min-height: 400px;
+        }
+
+        /* ================= НИЖНЯЯ ЧАСТЬ ================= */
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto 4rem;
+            padding: 0 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-block {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            border: 1px solid var(--border);
+            background: #fff;
+        }
+
+        .contact-info {
+            background: var(--black);
+            color: #fff;
+            padding: 4rem 3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 3rem;
+        }
+
+        .contact-info h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 400;
+            margin-bottom: 1rem;
+        }
+
+        .info-item span {
+            display: block;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.5);
+            letter-spacing: 0.1em;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .info-item a, .info-item div {
+            font-size: 1.1rem;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .info-item a:hover { color: var(--blue); }
+
+        .form-wrapper {
+            padding: 4rem;
+        }
+
+        .form-wrapper h3 {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            letter-spacing: 0.05em;
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .form-control {
+            width: 100%;
+            border: none;
+            border-bottom: 1px solid var(--border);
+            background: transparent;
+            padding: 0.8rem 0;
+            font-family: inherit;
+            font-size: 1rem;
+            color: var(--black);
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus { border-bottom-color: var(--blue); }
+        textarea.form-control { resize: none; }
+
+        .form-group label {
+            position: absolute;
+            top: 0.8rem;
+            left: 0;
+            color: var(--gray);
+            font-size: 1rem;
+            pointer-events: none;
+            transition: all 0.3s;
+        }
+
+        .form-control:focus ~ label,
+        .form-control:not(:placeholder-shown) ~ label {
+            top: -10px;
+            font-size: 0.75rem;
+            color: var(--blue);
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        /* Ошибка валидации */
+        .form-control.error { border-bottom-color: var(--red) !important; }
+        .error-msg { color: var(--red); font-size: 0.75rem; margin-top: 5px; display: none; }
+        .error-msg.show { display: block; }
+
+        .btn-submit {
+            width: 100%;
+            padding: 1.2rem;
+            background: var(--blue);
+            color: #fff;
+            border: none;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.1em;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 1rem;
+        }
+
+        .btn-submit:hover { background: var(--black); }
+        .btn-submit:disabled { background: var(--gray); cursor: not-allowed; }
+
+        /* Блок 2: Вопросы (FAQ) */
+        .faq-block {
+            border: 1px solid var(--border);
+            background: #fff;
+            padding: 4rem;
+        }
+
+        .faq-block h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 400;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .faq-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem 4rem;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid var(--border);
+        }
+
+        .faq-question {
+            width: 100%;
+            text-align: left;
+            background: none;
+            border: none;
+            padding: 1.5rem 0;
+            font-size: 1.1rem;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            color: var(--black);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: color 0.3s;
+        }
+
+        .faq-question:hover { color: var(--blue); }
+
+        .faq-question::after {
+            content: '+';
+            font-size: 1.5rem;
+            font-weight: 300;
+            color: var(--blue);
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-question::after { transform: rotate(45deg); }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+            color: var(--gray);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+            padding-bottom: 1.5rem;
+        }
+
+        /* Тост (уведомление) */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translate(-50%, 20px);
+            background: var(--black);
+            color: #fff;
+            padding: 1rem 1.8rem;
+            font-size: 0.85rem;
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: 0.4s;
+            border-left: 3px solid var(--blue);
+        }
+        .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+        /* Адаптив */
+        @media (max-width: 1024px) {
+            .hero-section { grid-template-columns: 1fr; }
+            .hero-vertical { display: none; }
+            .hero-image { min-height: 300px; }
+            .contact-block { grid-template-columns: 1fr; }
+            .contact-info { padding: 3rem 2rem; }
+            .faq-grid { grid-template-columns: 1fr; gap: 0; }
+            .form-wrapper, .faq-block { padding: 2rem; }
+            .main-container { padding: 0 1rem; gap: 1.5rem; }
+            .hero-container { padding: 0 1rem; }
+        }

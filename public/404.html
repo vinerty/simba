@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 — Страница не найдена</title>
+    <meta http-equiv="Content-Security-Policy" content="default-src * 'unsafe-inline' 'unsafe-eval'; img-src * data:; script-src * 'unsafe-inline' 'unsafe-eval'; style-src * 'unsafe-inline';">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/404.css">
+   
+</head>
+<body>
+    <svg class="bg-topography" viewBox="0 0 1000 1000" fill="none" xmlns="http://www.w3.org/2000/svg" id="topo-bg">
+        <path d="M-100 200 C 100 100, 300 300, 500 200 C 700 100, 900 300, 1100 200" stroke="#e5e5e5" stroke-width="2"/>
+        <path d="M-100 300 C 100 200, 300 400, 500 300 C 700 200, 900 400, 1100 300" stroke="#e5e5e5" stroke-width="2"/>
+        <path d="M-100 400 C 100 300, 300 500, 500 400 C 700 300, 900 500, 1100 400" stroke="#e5e5e5" stroke-width="2"/>
+        <path d="M-100 500 C 100 400, 300 600, 500 500 C 700 400, 900 600, 1100 500" stroke="#2b4cff" stroke-width="2" stroke-opacity="0.1"/>
+    </svg>
+
+    <header class="site-header">
+        <a href="index.html" class="logo">ТурРегион.</a>
+        <nav class="main-nav">
+            <a href="index.html">Главная</a>
+            <a href="attraction.html">Места</a>
+            <a href="planner.html">Маршруты</a>
+            <a href="contacts.html">Контакты</a>
+            <a href="profile.html">Профиль</a>
+        </nav>
+    </header>
+
+    <main class="error-main">
+        <div class="error-code">404</div>
+        <h1 class="error-title">Потерялись <span>в пути</span>?</h1>
+        <p class="error-desc">Страница, которую вы ищете, не существует, была перемещена или удалена. Проверьте адрес или вернитесь к исследованию Севера.</p>
+        <div class="error-actions">
+            <a href="index.html" class="btn-primary">На главную</a>
+            <a href="attraction.html" class="btn-secondary">Смотреть места</a>
+        </div>
+    </main>
+
+    <footer class="error-footer">
+        ТурРегион <i>·</i> Ошибка 404 <i>·</i> Страница не найдена
+    </footer>
+        <script src="/js/404.js"></script>
+</body>
+</html>

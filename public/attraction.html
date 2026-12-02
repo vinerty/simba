@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог мест — ТурРегион</title>
+    <meta http-equiv="Content-Security-Policy" content="default-src * 'unsafe-inline' 'unsafe-eval'; img-src * data:; script-src * 'unsafe-inline' 'unsafe-eval'; style-src * 'unsafe-inline';">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/attraction.css">
+    
+</head>
+<body>
+
+    <!-- Фон -->
+    <svg class="bg-topography" viewBox="0 0 1000 1000" fill="none" xmlns="http://www.w3.org/2000/svg" id="topo-bg">
+        <path d="M-100 200 C 100 100, 300 300, 500 200 C 700 100, 900 300, 1100 200" stroke="#e5e5e5" stroke-width="2"/>
+        <path d="M-100 300 C 100 200, 300 400, 500 300 C 700 200, 900 400, 1100 300" stroke="#e5e5e5" stroke-width="2"/>
+        <path d="M-100 400 C 100 300, 300 500, 500 400 C 700 300, 900 500, 1100 400" stroke="#e5e5e5" stroke-width="2"/>
+        <path d="M-100 500 C 100 400, 300 600, 500 500 C 700 400, 900 600, 1100 500" stroke="#2b4cff" stroke-width="2" stroke-opacity="0.1"/>
+    </svg>
+
+    <header class="site-header">
+        <a href="index.html" class="logo">ТурРегион.</a>
+        <nav class="main-nav">
+            <a href="index.html">Главная</a>
+            <a href="attraction.html" class="active">Места</a>
+            <a href="planner.html">Маршруты</a>
+            <a href="contacts.html">Контакты</a>
+            <a href="profile.html">Профиль</a>
+        </nav>
+    </header>
+
+    <main id="places-container">
+        <!-- Сюда скрипт будет добавлять все места из БД -->
+    </main>
+
+    <!-- МОДАЛЬНОЕ ОКНО ОТЗЫВОВ -->
+    <div class="modal-overlay" id="reviews-modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeReviews()">×</button>
+            <h2 class="modal-title">Отзывы: <span id="modal-place-name" style="color: var(--blue); font-style: italic;"></span></h2>
+            
+            <div class="modal-layout">
+                <!-- Форма -->
+                <div class="modal-form">
+                    <h4>Оставить отзыв</h4>
+                    <form id="review-form" onsubmit="submitReview(event)">
+                        <div class="form-group">
+                            <input type="text" id="author-input" class="form-control" placeholder="Ваше имя" required>
+                        </div>
+                        <div class="form-group">
+                            <select id="rating-input" class="form-control">
+                                <option value="5">5 — Отлично</option>
+                                <option value="4">4 — Хорошо</option>
+                                <option value="3">3 — Нормально</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="text-input" class="form-control" rows="3" placeholder="Ваши впечатления..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn-submit">Отправить</button>
+                    </form>
+                </div>
+
+                <!-- Список отзывов -->
+                <div class="modal-reviews-list" id="modal-reviews-list">
+                    <!-- Сюда JS будет вставлять отзывы -->
+                </div>
+            </div>
+        </div>
+    </div>
+       <script src="js/attraction.js"></script>
+      
+</body>
+</html>
