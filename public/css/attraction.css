@@ -1,282 +1,80 @@
- :root { 
-            --blue: #2b4cff; 
-            --black: #111; 
-            --gray: #666; 
-            --bg: #f9f9f9; 
-            --border: #e5e5e5; 
-        }
-        
-        * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
-        
-        body { 
-            background: var(--bg); 
-            color: var(--black); 
-            font-family: 'Inter', sans-serif; 
-            overflow-x: hidden;
-            position: relative;
-        }
+:root { --blue: #2b4cff; --black: #111; --gray: #666; --bg: #f9f9f9; --border: #e5e5e5; }
+* { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--black); font-family: 'Inter', sans-serif; overflow-x: hidden; position: relative; }
+.bg-topography { position: fixed; top: -20%; right: -20%; width: 140%; height: 140%; pointer-events: none; z-index: -1; opacity: 0.6; transition: transform 0.2s ease-out; }
+.site-header { border-bottom: 1px solid var(--black); padding: 1.5rem 4rem; display: flex; justify-content: space-between; align-items: center; height: 80px; background: rgba(249, 249, 249, 0.85); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 100; }
+.logo { font-weight: 600; text-transform: uppercase; letter-spacing: 1px; text-decoration: none; color: var(--black); font-size: 1.2rem; }
+.main-nav { display: flex; gap: 2rem; }
+.main-nav a { color: var(--gray); text-decoration: none; font-size: 0.9rem; transition: color 0.3s; }
+.main-nav a:hover, .main-nav a.active { color: var(--blue); font-weight: 600; }
 
-        /* ИНТЕРАКТИВНЫЙ ФОН */
-        .bg-topography {
-            position: fixed;
-            top: -20%; right: -20%;
-            width: 140%; height: 140%;
-            pointer-events: none;
-            z-index: -1;
-            opacity: 0.6;
-            transition: transform 0.2s ease-out;
-        }
+.place-block { max-width: 1400px; margin: 0 auto; padding: 6rem 4rem; border-bottom: 1px solid var(--border); position: relative; z-index: 1; }
+.place-top { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; margin-bottom: 5rem; }
+.place-top h1 { font-size: clamp(3rem, 5vw, 5rem); font-weight: 300; line-height: 1.1; margin-bottom: 1.5rem; }
+.place-top h1 span { color: var(--blue); font-family: 'Playfair Display', serif; font-style: italic; }
+.top-meta { display: flex; gap: 2rem; color: var(--gray); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 2rem; }
+.btn-reviews-inline { background: transparent; border: 1px solid var(--black); padding: 0.8rem 1.5rem; font-family: 'Inter', sans-serif; font-size: 0.8rem; font-weight: 600; color: var(--black); text-transform: uppercase; letter-spacing: 0.05em; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; transition: all 0.3s; }
+.btn-reviews-inline span { transition: transform 0.3s ease; }
+.btn-reviews-inline:hover { background: var(--blue); border-color: var(--blue); color: #fff; }
+.btn-reviews-inline:hover span { transform: translateX(5px); }
+.place-top img { width: 100%; height: 500px; object-fit: cover; filter: saturate(1.05) contrast(1.02); }
 
-        /* ШАПКА */
-        .site-header { 
-            border-bottom: 1px solid var(--black); 
-            padding: 1.5rem 4rem; 
-            display: flex; 
-            justify-content: space-between; 
-            align-items: center; 
-            height: 80px; 
-            background: rgba(249, 249, 249, 0.85);
-            backdrop-filter: blur(10px);
-            position: sticky; top: 0; z-index: 100; 
-        }
-        .logo { font-weight: 600; text-transform: uppercase; letter-spacing: 1px; text-decoration: none; color: var(--black); font-size: 1.2rem; }
-        .main-nav { display: flex; gap: 2rem; }
-        .main-nav a { color: var(--gray); text-decoration: none; font-size: 0.9rem; transition: color 0.3s; }
-        .main-nav a:hover, .main-nav a.active { color: var(--blue); font-weight: 600; }
+.place-middle { display: grid; grid-template-columns: 1.5fr 1fr; gap: 5rem; margin-bottom: 3rem; }
+.description h2 { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 400; margin-bottom: 1.5rem; }
+.description p { color: var(--gray); line-height: 1.8; margin-bottom: 1.5rem; font-size: 1.05rem; }
+.infrastructure h4 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1.5rem; color: var(--blue); font-weight: 600; }
+.infrastructure ul { list-style: none; }
+.infrastructure li { padding: 1rem 0; border-bottom: 1px solid var(--border); font-size: 0.95rem; color: var(--gray); display: flex; align-items: center; gap: 10px; }
+.infrastructure li::before { content: '→'; color: var(--blue); font-weight: bold; }
+.facts-panel { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; margin-top: 4rem; padding-top: 3rem; border-top: 1px solid var(--border); }
+.fact-card { padding-left: 1.5rem; border-left: 2px solid var(--black); display: flex; flex-direction: column; }
+.fact-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gray); margin-bottom: 0.8rem; font-weight: 600; }
+.fact-value { font-size: 1.3rem; font-weight: 500; color: var(--black); line-height: 1.3; font-family: 'Inter', sans-serif; }
 
-        /* БЛОК МЕСТА */
-        .place-block { 
-            max-width: 1400px; 
-            margin: 0 auto; 
-            padding: 6rem 4rem; 
-            border-bottom: 1px solid var(--border); 
-            position: relative;
-            z-index: 1;
-        }
+.modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(20, 30, 25, 0.8); backdrop-filter: blur(5px); display: flex; justify-content: center; align-items: center; z-index: 1000; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+.modal-overlay.active { opacity: 1; pointer-events: all; }
+.modal-content { background: var(--bg); width: 100%; max-width: 900px; max-height: 90vh; overflow-y: auto; padding: 4rem; position: relative; transform: translateY(20px); transition: transform 0.3s ease; border: 1px solid var(--black); box-shadow: 10px 10px 0 rgba(0,0,0,0.2); }
+.modal-overlay.active .modal-content { transform: translateY(0); }
+.modal-close { position: absolute; top: 2rem; right: 2rem; background: none; border: none; font-size: 2rem; cursor: pointer; color: var(--gray); transition: color 0.3s; }
+.modal-close:hover { color: var(--black); }
+.modal-title { font-family: 'Playfair Display', serif; font-size: 2.5rem; margin-bottom: 3rem; border-bottom: 1px solid var(--border); padding-bottom: 1rem; }
+.modal-layout { display: grid; grid-template-columns: 300px 1fr; gap: 4rem; }
+.modal-form h4 { font-size: 1rem; text-transform: uppercase; margin-bottom: 1.5rem; }
+.form-group { margin-bottom: 1.5rem; }
+.form-control { width: 100%; padding: 0.8rem 0; border: none; border-bottom: 1px solid var(--border); background: transparent; font-family: inherit; font-size: 0.95rem; outline: none; }
+.form-control:focus { border-bottom-color: var(--blue); }
+.btn-submit { width: 100%; padding: 1rem; border: 1px solid var(--black); background: transparent; cursor: pointer; font-weight: 600; text-transform: uppercase; transition: 0.3s; }
+.btn-submit:hover { background: var(--black); color: #fff; }
+.modal-reviews-list { display: flex; flex-direction: column; gap: 2rem; }
+.modal-review-item { padding-bottom: 1.5rem; border-bottom: 1px solid var(--border); animation: fadeIn 0.4s ease; }
+.modal-review-item:last-child { border-bottom: none; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.m-review-header { display: flex; justify-content: space-between; margin-bottom: 0.5rem; }
+.m-review-author { font-weight: 600; }
+.m-review-date { color: var(--gray); font-size: 0.85rem; }
+.m-review-stars { color: var(--blue); margin-bottom: 0.5rem; letter-spacing: 2px; }
+.m-review-text { color: var(--gray); line-height: 1.6; font-size: 0.95rem; }
 
-        /* Верхняя часть (Заголовок + Фото + Кнопка) */
-        .place-top { 
-            display: grid; 
-            grid-template-columns: 1fr 1fr; 
-            gap: 5rem; 
-            align-items: center; 
-            margin-bottom: 5rem;
-        }
+@media (max-width: 1024px) {
+    .place-top { grid-template-columns: 1fr; gap: 2rem; }
+    .place-middle { grid-template-columns: 1fr; gap: 2rem; }
+    .facts-panel { grid-template-columns: repeat(2, 1fr); gap: 3rem; }
+    .site-header { padding: 1.5rem 2rem; }
+    .place-block { padding: 4rem 2rem; }
+    .modal-content { padding: 2rem; }
+    .modal-layout { grid-template-columns: 1fr; gap: 2rem; }
+}
 
-        .place-top h1 { font-size: clamp(3rem, 5vw, 5rem); font-weight: 300; line-height: 1.1; margin-bottom: 1.5rem; }
-        .place-top h1 span { color: var(--blue); font-family: 'Playfair Display', serif; font-style: italic; }
-        
-        .top-meta { 
-            display: flex; 
-            gap: 2rem; 
-            color: var(--gray); 
-            font-size: 0.85rem; 
-            text-transform: uppercase; 
-            letter-spacing: 0.05em; 
-            margin-bottom: 2rem;
-        }
+@media (max-width: 768px) {
+    .site-header { padding: 1rem 1.5rem; flex-wrap: wrap; gap: 1rem; }
+    .main-nav { flex-wrap: wrap; justify-content: center; gap: 1rem; }
+}
 
-        /* Кнопка отзывов */
-        .btn-reviews-inline {
-            background: transparent;
-            border: 1px solid var(--black);
-            padding: 0.8rem 1.5rem;
-            font-family: 'Inter', sans-serif;
-            font-size: 0.8rem;
-            font-weight: 600;
-            color: var(--black);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            transition: all 0.3s;
-        }
-
-        .btn-reviews-inline span {
-            transition: transform 0.3s ease;
-        }
-
-        .btn-reviews-inline:hover {
-            background: var(--blue);
-            border-color: var(--blue);
-            color: #fff;
-        }
-
-        .btn-reviews-inline:hover span {
-            transform: translateX(5px);
-        }
-        
-        .place-top img { 
-            width: 100%; 
-            height: 500px; 
-            object-fit: cover; 
-            filter: saturate(1.05) contrast(1.02);
-        }
-
-        /* Средняя часть (Описание + Инфраструктура) */
-        .place-middle { display: grid; grid-template-columns: 1.5fr 1fr; gap: 5rem; margin-bottom: 3rem; }
-        .description h2 { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 400; margin-bottom: 1.5rem; }
-        .description p { color: var(--gray); line-height: 1.8; margin-bottom: 1.5rem; font-size: 1.05rem; }
-        
-        .infrastructure h4 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1.5rem; color: var(--blue); font-weight: 600; }
-        .infrastructure ul { list-style: none; }
-        .infrastructure li { padding: 1rem 0; border-bottom: 1px solid var(--border); font-size: 0.95rem; color: var(--gray); display: flex; align-items: center; gap: 10px; }
-        .infrastructure li::before { content: '→'; color: var(--blue); font-weight: bold; }
-
-        /* СТИЛЬНЫЙ БЛОК ФАКТОВ */
-        .facts-panel {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 2rem;
-            margin-top: 4rem;
-            padding-top: 3rem;
-            border-top: 1px solid var(--border);
-        }
-
-        .fact-card {
-            padding-left: 1.5rem;
-            border-left: 2px solid var(--black);
-            display: flex;
-            flex-direction: column;
-        }
-
-        .fact-label {
-            font-size: 0.7rem;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            color: var(--gray);
-            margin-bottom: 0.8rem;
-            font-weight: 600;
-        }
-
-        .fact-value {
-            font-size: 1.3rem;
-            font-weight: 500;
-            color: var(--black);
-            line-height: 1.3;
-            font-family: 'Inter', sans-serif;
-        }
-
-        /* МОДАЛЬНОЕ ОКНО ОТЗЫВОВ */
-        .modal-overlay {
-            position: fixed;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: rgba(20, 30, 25, 0.8);
-            backdrop-filter: blur(5px);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 1000;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.3s ease;
-        }
-
-        .modal-overlay.active {
-            opacity: 1;
-            pointer-events: all;
-        }
-
-        .modal-content {
-            background: var(--bg);
-            width: 100%;
-            max-width: 900px;
-            max-height: 90vh;
-            overflow-y: auto;
-            padding: 4rem;
-            position: relative;
-            transform: translateY(20px);
-            transition: transform 0.3s ease;
-            border: 1px solid var(--black);
-            box-shadow: 10px 10px 0 rgba(0,0,0,0.2);
-        }
-
-        .modal-overlay.active .modal-content {
-            transform: translateY(0);
-        }
-
-        .modal-close {
-            position: absolute;
-            top: 2rem;
-            right: 2rem;
-            background: none;
-            border: none;
-            font-size: 2rem;
-            cursor: pointer;
-            color: var(--gray);
-            transition: color 0.3s;
-        }
-        .modal-close:hover { color: var(--black); }
-
-        .modal-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 2.5rem;
-            margin-bottom: 3rem;
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 1rem;
-        }
-
-        .modal-layout {
-            display: grid;
-            grid-template-columns: 300px 1fr;
-            gap: 4rem;
-        }
-
-        /* Форма */
-        .modal-form h4 { font-size: 1rem; text-transform: uppercase; margin-bottom: 1.5rem; }
-        .form-group { margin-bottom: 1.5rem; }
-        .form-control { 
-            width: 100%; 
-            padding: 0.8rem 0; 
-            border: none; 
-            border-bottom: 1px solid var(--border); 
-            background: transparent; 
-            font-family: inherit; 
-            font-size: 0.95rem; 
-            outline: none; 
-        }
-        .form-control:focus { border-bottom-color: var(--blue); }
-        .btn-submit { 
-            width: 100%; 
-            padding: 1rem; 
-            border: 1px solid var(--black); 
-            background: transparent; 
-            cursor: pointer; 
-            font-weight: 600; 
-            text-transform: uppercase; 
-            transition: 0.3s;
-        }
-        .btn-submit:hover { background: var(--black); color: #fff; }
-
-        /* Список отзывов */
-        .modal-reviews-list { display: flex; flex-direction: column; gap: 2rem; }
-        .modal-review-item { padding-bottom: 1.5rem; border-bottom: 1px solid var(--border); animation: fadeIn 0.4s ease; }
-        .modal-review-item:last-child { border-bottom: none; }
-        
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .m-review-header { display: flex; justify-content: space-between; margin-bottom: 0.5rem; }
-        .m-review-author { font-weight: 600; }
-        .m-review-date { color: var(--gray); font-size: 0.85rem; }
-        .m-review-stars { color: var(--blue); margin-bottom: 0.5rem; letter-spacing: 2px; }
-        .m-review-text { color: var(--gray); line-height: 1.6; font-size: 0.95rem; }
-
-        /* Адаптив */
-        @media (max-width: 1024px) {
-            .place-top { grid-template-columns: 1fr; gap: 2rem; }
-            .place-middle { grid-template-columns: 1fr; gap: 2rem; }
-            .facts-panel { grid-template-columns: repeat(2, 1fr); gap: 3rem; }
-            .site-header { padding: 1.5rem 2rem; }
-            .place-block { padding: 4rem 2rem; }
-            .modal-content { padding: 2rem; }
-            .modal-layout { grid-template-columns: 1fr; gap: 2rem; }
-        }
-
-        @media (max-width: 600px) {
-            .facts-panel { grid-template-columns: 1fr; gap: 2rem; }
-        }
+@media (max-width: 480px) {
+    .site-header { flex-direction: column; padding: 1rem; gap: 1rem; height: auto; }
+    .main-nav { gap: 10px; }
+    .facts-panel { grid-template-columns: 1fr; gap: 2rem; }
+    .place-top img { height: 300px; }
+    .modal-content { padding: 1.5rem; }
+    .modal-title { font-size: 1.8rem; margin-bottom: 2rem; }
+}
