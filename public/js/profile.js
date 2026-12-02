@@ -6,7 +6,7 @@ document.addEventListener('mousemove', (e) => {
     bg.style.transform = `translate(${x}px, ${y}px)`;
 });
 
-const API_URL = 'http://localhost:3000/api/routes';
+const API_URL = '/api/routes';
 const USER_KEY = 'turregion_user';
 const token = localStorage.getItem('token');
 const currentUser = JSON.parse(localStorage.getItem(USER_KEY));
