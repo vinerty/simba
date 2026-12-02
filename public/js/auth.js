@@ -32,7 +32,7 @@
 
         async function handleAuth(event, type) {
             event.preventDefault();
-            const API_URL = 'http://localhost:3000/api/auth';
+     const API_URL = '/api/auth';
 
             if (type === 'register') {
                 const name = document.getElementById('register-name').value.trim();
