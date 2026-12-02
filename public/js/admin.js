@@ -1,4 +1,4 @@
-        const API_URL = 'http://localhost:3000/api/admin';
+     const API_URL = '/api/admin';
         const token = localStorage.getItem('token');
         const currentUser = JSON.parse(localStorage.getItem('turregion_user'));
 
