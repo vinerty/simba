@@ -14,6 +14,9 @@ const currentUser = JSON.parse(localStorage.getItem(USER_KEY));
 if (!token || !currentUser) {
     window.location.href = 'auth.html';
 } else {
+    // Показываем страницу, так как пользователь авторизован
+    document.body.style.display = 'block';
+
     const nameParts = (currentUser.name || 'Гость').trim().split(/\s+/);
     const firstName = nameParts[0] || 'Гость';
     const lastName = nameParts[1] || '';
@@ -37,13 +40,10 @@ let payRouteId = null;
 let selectedDateStr = '';
 let selectedTimeStr = '';
 
-// ==================== ГЕНЕРАЦИЯ СЛОТОВ (С 4 ДЕКАБРЯ) ====================
 const availableSlots = [];
-
-// Жестко задаем стартовую дату: 4 декабря текущего года
 const startDate = new Date();
-startDate.setMonth(11); // Декабрь (месяцы в JS считаются с 0, поэтому 11)
-startDate.setDate(4);   // 4-е число
+startDate.setMonth(11);
+startDate.setDate(4);
 
 for (let i = 0; i < 14; i++) {
     const date = new Date(startDate);
@@ -90,7 +90,6 @@ function renderRoutes() {
         return;
     }
 
-    // SVG иконка для блока оплаты (восклицательный знак в круге)
     const alertIconSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>`;
 
     list.innerHTML = routes.map(r => {
@@ -133,7 +132,6 @@ function renderRoutes() {
             `;
         }
 
-        // ДЛЯ НЕОПЛАЧЕННЫХ МАРШРУТОВ (Убрал класс unpaid, чтобы не было синей полосы)
         return `
             <div class="route-card">
                 <div class="card-top">
@@ -152,7 +150,6 @@ function renderRoutes() {
                 </div>
                 
                 <div class="card-actions">
-                    <!-- КРАСИВЫЙ БЛОК С ПОДСКАЗКОЙ -->
                     <div class="pay-alert">
                         ${alertIconSvg}
                         Оплатите маршрут
@@ -207,7 +204,6 @@ function closePayModal() {
     payRouteId = null;
 }
 
-// ФУНКЦИИ ДЛЯ ОКНА УСПЕХА
 function openSuccessModal(routeName, dateTime) {
     document.getElementById('success-route-name').textContent = routeName;
     document.getElementById('success-date-time').textContent = dateTime;
@@ -292,18 +288,13 @@ async function submitPayment(event) {
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || 'Ошибка сервера');
 
-        // 1. Закрываем окно оплаты
         closePayModal();
         
-        // 2. Находим название маршрута
         const card = document.querySelector(`.route-card button[onclick*="openPayModal(${payRouteId}"]`);
         const routeName = card ? card.closest('.route-card').querySelector('h3').textContent : 'Ваш маршрут';
         const dateTimeStr = `${selectedDateStr}, ${selectedTimeStr}`;
 
-        // 3. Открываем окно успеха
         openSuccessModal(routeName, dateTimeStr);
-
-        // 4. Обновляем список маршрутов
         loadRoutes(); 
 
     } catch (e) {
