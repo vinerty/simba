@@ -1,0 +1,34 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    env_file:
+      - server/.env
+    entrypoint: ["sh", "/postgres-entrypoint.sh"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./docker/postgres-entrypoint.sh:/postgres-entrypoint.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$DB_USER\" -d \"$$DB_NAME\""]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+
+  app:
+    build: .
+    restart: unless-stopped
+    env_file:
+      - server/.env
+    environment:
+      DB_HOST: db
+      DB_PORT: "5432"
+      PORT: "3000"
+    ports:
+      - "${PORT:-3000}:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:
