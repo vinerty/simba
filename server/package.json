@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node server.js",
     "db:init": "node db.js init",
-    "db:seed": "node db.js seed"
+    "db:seed": "node db.js seed",
+    "db:migrate": "node migrate.js"
   },
   "keywords": [],
   "author": "",
